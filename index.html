@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grazie</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7dd3fc;
+      --text:#e6eef8;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #071428 0%, var(--bg) 35%),
+                  linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(125,211,252,0.08);
+      padding:40px 50px;
+      border-radius:14px;
+      text-align:center;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      transform:translateY(10px);
+      opacity:0;
+      animation: floatIn .7s ease-out forwards;
+    }
+
+    @keyframes floatIn{
+      to { transform:translateY(0); opacity:1; }
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-size: clamp(20px, 4.8vw, 42px);
+      letter-spacing: -0.02em;
+    }
+
+    p{
+      margin:0;
+      color:rgba(230,238,248,0.8);
+      font-size:14px;
+    }
+
+    .big{
+      display:inline-block;
+      background:linear-gradient(90deg, var(--accent), #60a5fa 60%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:700;
+    }
+
+    /* fallback for older browsers to also center full page message */
+    .fullscreen-msg{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+    }
+
+    /* small accessibility: allow pressing ESC to remove focus overlay */
+    .hidden{
+      display:none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="card" aria-live="polite">
+      <h1 class="big">grazie per i dati</h1>
+      <p>Pagina di ringraziamento — non raccogliamo nulla su questa demo.</p>
+    </div>
+  </div>
+
+  <script>
+    // Piccola funzione per mostrare la stessa frase in alert (opzionale)
+    // Se preferisci un avviso a comparsa, decommenta la riga seguente:
+    // alert("grazie per i dati");
+
+    // Accessibilità: consente ai lettori di schermo di annunciare il messaggio all'apertura
+    (function announce() {
+      const live = document.querySelector('[aria-live]');
+      if (!live) return;
+      // crea un elemento aria-live temporaneo se necessario
+      const msg = document.createElement('div');
+      msg.setAttribute('role','status');
+      msg.setAttribute('aria-live','polite');
+      msg.style.position = 'absolute';
+      msg.style.width = '1px';
+      msg.style.height = '1px';
+      msg.style.margin = '-1px';
+      msg.style.overflow = 'hidden';
+      msg.style.clip = 'rect(0 0 0 0)';
+      msg.textContent = 'grazie per i dati';
+      document.body.appendChild(msg);
+      // rimuovilo dopo l'annuncio
+      setTimeout(()=> msg.remove(), 1500);
+    })();
+  </script>
+</body>
+</html>
